@@ -1,0 +1,15 @@
+{
+  "name": "cam-framing-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-local camera composition assistant",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

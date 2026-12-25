@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121b19">
+  <meta name="description" content="点选或圈选拍摄主体，让构图更有方向。画面在你的设备上处理。">
+  <title>CAM · 让每一帧都有主角</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b6551'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d7f59c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="CAM 首页"><span class="brand-icon" aria-hidden="true">◉</span> cam<span class="brand-divider"></span><span class="brand-subtitle">构图助手</span></a>
+    <span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6z"/><path d="m8 12 3 3 5-6"/></svg>画面留在你的设备</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">A LITTLE GUIDANCE. A BETTER FRAME.</p><h1>让每一帧，<span>都有主角。</span></h1><p class="intro-copy">告诉我们你想拍什么，找到更舒服的构图。</p></div>
+      <button class="button primary open-camera" id="start-camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 6 8H3v12h18V8h-3l-2-3z"/><circle cx="12" cy="13" r="4"/></svg>打开摄像头</button>
+    </section>
+    <div class="workspace">
+      <section class="camera-panel" aria-label="取景与主体选择">
+        <div class="viewfinder" id="viewfinder">
+          <canvas id="scene" width="960" height="640" aria-label="取景画面，点击主体或拖动圈选区域"></canvas>
+          <canvas id="overlay" width="960" height="640" aria-hidden="true"></canvas>
+          <div class="view-top"><span class="source-badge" id="source-label"><span></span>演示场景</span><button class="icon-button" id="toggle-grid" aria-label="隐藏构图网格" title="显示或隐藏网格"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button></div>
+          <div class="scene-caption" id="scene-caption"><span>LAKE ONTARIO</span><small>日落之前，留一点想象。</small></div>
+          <div class="view-hint" id="view-hint">轻点一个主角，或圈出你想拍的区域</div>
+          <div class="alignment-badge" id="alignment-badge" hidden>✓ 构图已对齐</div>
+        </div>
+        <div class="camera-toolbar">
+          <div class="selection-tools" role="group" aria-label="交互模式">
+            <button class="tool active" id="mode-tap" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 12 9-7 1-3 7z"/></svg>点选</button>
+            <button class="tool" id="mode-lasso" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17C1 15 2 7 8 5c6-3 13 1 13 6s-7 8-13 6c-3-1-4 2-1 4"/></svg>圈选</button>
+            <button class="tool" id="mode-pan" aria-pressed="false" title="拖动画面模拟转动镜头"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18m-6-6-3-3-3 3m6 12-3 3-3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg>移动</button>
+          </div>
+          <div class="capture-group"><button class="icon-button flip" id="flip-camera" aria-label="切换前后摄像头" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 3M20 4v5h-5M20 15a8 8 0 0 1-14 3l-2-3M4 20v-5h5"/></svg></button><button class="shutter" id="capture" aria-label="拍摄并下载照片" title="拍摄并下载照片"><span></span></button></div>
+          <div class="source-tools"><button class="text-button" id="upload">导入照片</button><button class="text-button" id="demo">演示</button><button class="text-button" id="stop-camera" hidden>关闭相机</button></div>
+        </div>
+        <div class="below-camera"><span class="small-dot"></span><span id="source-description">演示中可以选中太阳、电视塔或帆船，再拖动画面调整位置。</span></div>
+      </section>
+      <aside class="guide-panel">
+        <div class="panel-heading"><span class="eyebrow">FIND YOUR FOCUS</span><button class="text-button" id="reset" hidden>重新选择</button></div>
+        <h2>你想突出什么？</h2>
+        <p class="panel-copy" id="selection-copy">好的构图，从一个明确的主角开始。</p>
+        <div class="subject-card" id="subject-card"><div class="subject-icon" id="subject-icon">⌖</div><div><strong id="subject-name">等待选择主体</strong><span id="subject-status">在左侧画面轻点或圈选</span></div><span class="subject-check" id="subject-check" hidden>✓</span></div>
+        <div class="recommendation-heading"><h3>试试这些构图</h3><span id="recommendation-note">选择后解锁</span></div>
+        <div class="compositions" id="compositions"><div class="empty-composition"><span class="mini-grid"><i></i></span><p>让主角成为画面的起点</p><small>选好主体后，查看三种构图建议</small></div></div>
+        <div class="guidance" id="guidance" aria-live="polite"><span class="guidance-symbol" id="guidance-symbol">✦</span><div><strong id="guidance-title">先找到你的主角</strong><p id="guidance-detail">跟随目标圈，一点点靠近好构图。</p></div></div>
+        <p class="method-note">首版使用三分法、居中与留白规则。主体跟踪基于画面纹理，暂不识别物体类别。</p>
+      </aside>
+    </div>
+    <section class="how-it-works" aria-label="使用步骤"><div><span>01</span><p><strong>选一个主角</strong>点选或圈出你想拍的部分</p></div><div><span>02</span><p><strong>找一个位置</strong>选择构图，跟随画面提示</p></div><div><span>03</span><p><strong>留住这一帧</strong>对齐目标圈，按下快门</p></div></section>
+  </main>
+  <footer><span>cam · 看见，然后更好地看见。</span><span>本地处理 · 无需账号</span></footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <input type="file" id="file-input" accept="image/*" hidden>
+  <video id="video" autoplay muted playsinline hidden></video>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

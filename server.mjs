@@ -13,6 +13,7 @@ const routes = new Map([
   ['/src/app.js', ['src/app.js', 'text/javascript; charset=utf-8']],
   ['/src/composition.js', ['src/composition.js', 'text/javascript; charset=utf-8']],
   ['/src/tracker.js', ['src/tracker.js', 'text/javascript; charset=utf-8']],
+  ['/src/selection.js', ['src/selection.js', 'text/javascript; charset=utf-8']],
 ]);
 
 const server = createServer(async (request, response) => {
